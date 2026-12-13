@@ -105,12 +105,38 @@ function ScoresLine({ scores }: { scores: Scores }) {
   );
 }
 
+// Weekly entries written roughly Sep–Dec 2026 used a longer 13-item layout
+// (4-question scorecard, If–Then Shields at 07, items shifted +1, Send the
+// Scorecard at 13). Render those with the questions they were answered
+// against instead of today's numbering, so the archive stays truthful.
+const LEGACY_WEEKLY_QUESTIONS: Array<{ key: string; q: string }> = [
+  { key: "02-0", q: "Last week's Big 3: did each move actually happen — yes or no? Count it: _/3." },
+  { key: "02-1", q: "Confidence check: for each quarterly outcome, how confident are you it lands this quarter (1-10)? What moved each number up or down since last week?" },
+  { key: "02-2", q: "What got in the way?" },
+  { key: "02-3", q: "What would I do differently?" },
+  { key: "03-0", q: "What went well this week?" },
+  { key: "03-1", q: "What could be improved?" },
+  { key: "03-2", q: "What did I learn, and how will I use it next week?" },
+  { key: "04-0", q: "Which domains are below floor? (below 5 and declining)" },
+  { key: "04-1", q: "Is anything low enough to cost me focus or energy next week?" },
+  { key: "05", q: "A year from now, what would I wish I had done this week?" },
+  { key: "07", q: "What is most likely to derail this week's Big 3 — and what's the shield? \"If [derailer], then I will [response].\"" },
+  { key: "09", q: "Based on the Wheel pulse, what one or two things need a minimum viable action this week?" },
+  { key: "10", q: "What will fill my tank this week? (movement, people, music, dancing, something new)" },
+  { key: "11", q: "Something concrete in the next 7 days that genuinely excites you." },
+  { key: "12", q: "One sentence. Sunday night, looking back: what would make this a week worth living?" },
+];
+
 function WeeklyEntry({ doc }: { doc: StoredDoc }) {
   const answers = (doc.data.answers ?? {}) as Record<string, string>;
+  const rituals = (doc.data.rituals ?? {}) as Record<string, boolean>;
   const big3 = (doc.data.big3 ?? []) as string[];
   const scores = docScores(doc);
   const avg = avgScore(scores);
   const big3Filled = big3.filter((b) => str(b));
+  // Markers unique to the long layout: a 4th scorecard answer, a text answer
+  // at 07 (a ritual today), a closing intention at 12, or rituals 08/13.
+  const legacy = Boolean(str(answers["02-3"]) || str(answers["07"]) || str(answers["12"]) || rituals["08"] || rituals["13"]);
   return (
     <details className="report-acc">
       <summary>
@@ -127,21 +153,30 @@ function WeeklyEntry({ doc }: { doc: StoredDoc }) {
             {big3Filled.map((b, i) => <p className="report-a" key={i}>{i + 1}. {b}</p>)}
           </div>
         )}
-        {WEEKLY_PHASES.map((phase) =>
-          phase.items.map((item) => {
-            if (item.type === "text") return <QA key={item.number} q={item.question!} a={str(answers[item.number])} />;
-            if (item.type === "multi" || item.type === "wheel") {
-              return (
-                <div key={item.number}>
-                  {item.type === "wheel" && <ScoresLine scores={scores} />}
-                  {(item.questions ?? []).map((q, qi) => (
-                    <QA key={qi} q={q} a={str(answers[`${item.number}-${qi}`])} />
-                  ))}
-                </div>
-              );
-            }
-            return null;
-          })
+        {legacy ? (
+          <>
+            <ScoresLine scores={scores} />
+            {LEGACY_WEEKLY_QUESTIONS.map(({ key, q }) => (
+              <QA key={key} q={q} a={str(answers[key])} />
+            ))}
+          </>
+        ) : (
+          WEEKLY_PHASES.map((phase) =>
+            phase.items.map((item) => {
+              if (item.type === "text") return <QA key={item.number} q={item.question!} a={str(answers[item.number])} />;
+              if (item.type === "multi" || item.type === "wheel") {
+                return (
+                  <div key={item.number}>
+                    {item.type === "wheel" && <ScoresLine scores={scores} />}
+                    {(item.questions ?? []).map((q, qi) => (
+                      <QA key={qi} q={q} a={str(answers[`${item.number}-${qi}`])} />
+                    ))}
+                  </div>
+                );
+              }
+              return null;
+            })
+          )
         )}
       </div>
     </details>
