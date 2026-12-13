@@ -151,11 +151,11 @@ export const QUARTERLY_PARTS: Array<{ part: string; title: string; time: string;
       },
       {
         number: "14",
-        label: "Want or Should?",
+        label: "The Filter",
         type: "text",
-        question: "For each of the 3: are you pursuing it from genuine desire and your own values — or from guilt, fear, or someone else's expectations?",
-        instruction: "Goals chosen from wants get more effort and are far more likely to land than goals chosen from shoulds. Anything driven by a should: reconnect it to something you truly want, or swap it out now.",
-        placeholder: "01 is a want because... 02 is... 03 is...",
+        question: "Run each of the 3 through your five checks: Can I see the people it improves? Do I control the lever that moves the number? Does feedback arrive within days, not months? Is there something new in it each week? Am I finding a path I can document?",
+        instruction: "Two or more noes is how the £10k felt by December. Rewrite the outcome until it passes — usually by restating it as the lever you control — or swap it out.",
+        placeholder: "01 passes because... 02 fails on...",
       },
       {
         number: "15",
