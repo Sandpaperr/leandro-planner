@@ -205,7 +205,7 @@ export const QUARTERLY_PARTS: Array<{ part: string; title: string; time: string;
         number: "20",
         label: "Closing Declaration",
         type: "declaration",
-        question: "One commitment per outcome, spoken out loud: \"I will [the action], because [what it makes possible].\" Full intensity — commit to actions and reasons, not wishes.",
+        question: "One commitment per outcome, spoken out loud: \"I will [the action], because [what it makes possible].\" Say it like a decision, not a performance — a quiet sentence you'd stand behind on a tired Tuesday beats a loud one you have to re-summon.",
       },
     ],
   },
@@ -232,7 +232,7 @@ export const WEEKLY_PHASES: Array<{ phase: string; title: string; time: string; 
         number: "01",
         label: "Opening Ritual",
         type: "ritual",
-        question: "Read your 3 quarterly outcomes out loud. Full intensity. Own them.",
+        question: "Read your 3 quarterly outcomes out loud. Calm and certain, like facts. No pep talk needed — just remember what you're building.",
       },
       {
         number: "02",
