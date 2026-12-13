@@ -760,7 +760,7 @@ export default function PlanningSystem() {
                               {[0, 1, 2].map((j) => (
                                 <div className="big3-row" key={j}>
                                   <span className="big3-n">0{j + 1}</span>
-                                  <input className="big3-input" placeholder={`Move ${j + 1} — one per quarterly outcome...`} value={weeklyBig3[j] ?? ""} onChange={(e) => { const u = [...weeklyBig3]; u[j] = e.target.value; setWeeklyBig3(u); }} />
+                                  <input className="big3-input" placeholder={`Move ${j + 1} — if [derailer], then [response]...`} value={weeklyBig3[j] ?? ""} onChange={(e) => { const u = [...weeklyBig3]; u[j] = e.target.value; setWeeklyBig3(u); }} />
                                 </div>
                               ))}
                             </div>

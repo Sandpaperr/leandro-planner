@@ -292,7 +292,7 @@ export const WEEKLY_PHASES: Array<{ phase: string; title: string; time: string; 
         label: "Weekly Big 3",
         type: "big3",
         question: "Three moves, one per quarterly outcome.",
-        instruction: "Each one must be specific, completable, and scheduled before this session ends. Vague intentions don't count.",
+        instruction: "Each one specific, completable, and scheduled before this session ends. Then give each a shield: “— if [what usually derails it], then [what I do instead].” A move without a shield is a wish with a deadline.",
       },
       {
         number: "07",
