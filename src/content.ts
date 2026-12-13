@@ -222,6 +222,14 @@ export type WeeklyItem = {
   questions?: string[];
 };
 
+// The Year-Forward Question rotates between these phrasings by ISO week number,
+// so it keeps landing instead of becoming wallpaper. Index = week % length.
+export const YEAR_FORWARD_VARIANTS = [
+  "A year from now, what would I wish I had done this week?",
+  "It's December 2027 and this week is a one-line memory. Which line do you want?",
+  "If someone you respect watched only this coming week, what would they see you choose?",
+];
+
 export const WEEKLY_PHASES: Array<{ phase: string; title: string; time: string; items: WeeklyItem[] }> = [
   {
     phase: "Phase 01",

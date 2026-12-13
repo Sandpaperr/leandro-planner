@@ -4,9 +4,9 @@ import Report from "./Report";
 import {
   WHEEL_DOMAINS, OUTCOME_SECTIONS, COST_THRESHOLD,
   QUARTERLY_PARTS, WEEKLY_PHASES, DAILY_MORNING, DAILY_EVENING,
-  GROCERY_SECTIONS, GROCERY_NOTES,
+  GROCERY_SECTIONS, GROCERY_NOTES, YEAR_FORWARD_VARIANTS,
 } from "./content";
-import { dailyKey, weeklyKey, quarterlyKey, loadDoc, saveDoc, isEmptyDeep } from "./storage";
+import { dailyKey, weeklyKey, quarterlyKey, isoWeek, loadDoc, saveDoc, isEmptyDeep } from "./storage";
 import { syncConfigured, onSession, sendMagicLink, signOut, syncAll, pushDoc } from "./sync";
 import type { Session } from "./sync";
 
@@ -686,13 +686,16 @@ export default function PlanningSystem() {
                           </div>
                         )}
 
-                        {item.type === "text" && (
+                        {item.type === "text" && (() => {
+                          const q = item.number === "05" ? YEAR_FORWARD_VARIANTS[isoWeek().week % YEAR_FORWARD_VARIANTS.length] : item.question;
+                          return (
                           <>
-                            <p className="q-prompt" style={{ marginBottom: item.instruction ? 4 : 10 }}>{item.question}</p>
+                            <p className="q-prompt" style={{ marginBottom: item.instruction ? 4 : 10 }}>{q}</p>
                             {item.instruction && <p className="q-note">{item.instruction}</p>}
                             <textarea className={`field ${item.fieldSm ? "field-sm" : ""}`} placeholder={item.placeholder} value={weeklyAnswers[item.number] || ""} onChange={(e) => setWeeklyAnswers((prev) => ({ ...prev, [item.number]: e.target.value }))} />
                           </>
-                        )}
+                          );
+                        })()}
 
                         {item.type === "multi" && (
                           <div className="question-block">

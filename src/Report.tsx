@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import {
-  WHEEL_DOMAINS, OUTCOME_SECTIONS, QUARTERLY_PARTS, WEEKLY_PHASES,
+  WHEEL_DOMAINS, OUTCOME_SECTIONS, QUARTERLY_PARTS, WEEKLY_PHASES, YEAR_FORWARD_VARIANTS,
 } from "./content";
 import { allDocs, labelForKey, exportAll, importAll } from "./storage";
 import type { StoredDoc } from "./storage";
@@ -137,6 +137,10 @@ function WeeklyEntry({ doc }: { doc: StoredDoc }) {
   // Markers unique to the long layout: a 4th scorecard answer, a text answer
   // at 07 (a ritual today), a closing intention at 12, or rituals 08/13.
   const legacy = Boolean(str(answers["02-3"]) || str(answers["07"]) || str(answers["12"]) || rituals["08"] || rituals["13"]);
+  // The Year-Forward Question rotates by ISO week; label the archived answer
+  // with the phrasing that was actually shown that week.
+  const weekMatch = doc.key.match(/-W(\d{2})$/);
+  const yearForwardQ = weekMatch ? YEAR_FORWARD_VARIANTS[Number(weekMatch[1]) % YEAR_FORWARD_VARIANTS.length] : undefined;
   return (
     <details className="report-acc">
       <summary>
@@ -163,7 +167,7 @@ function WeeklyEntry({ doc }: { doc: StoredDoc }) {
         ) : (
           WEEKLY_PHASES.map((phase) =>
             phase.items.map((item) => {
-              if (item.type === "text") return <QA key={item.number} q={item.question!} a={str(answers[item.number])} />;
+              if (item.type === "text") return <QA key={item.number} q={(item.number === "05" && yearForwardQ) || item.question!} a={str(answers[item.number])} />;
               if (item.type === "multi" || item.type === "wheel") {
                 return (
                   <div key={item.number}>
